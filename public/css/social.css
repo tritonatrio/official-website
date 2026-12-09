@@ -48,7 +48,8 @@
 
 @media screen and (max-width: 600px) {
   .instagram-embed iframe {
-    height: 560px;
+    height: calc(92vw + 115px);
+    max-height: 520px;
   }
 }
 
