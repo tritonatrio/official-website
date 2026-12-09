@@ -2,13 +2,11 @@ $(document).ready(function() {
   // -----------------------------------------------
   // site loader
   $(window).on('load', () => {
-    // listen for load of window
+    const loader = $('.loader-wrapper');
+    loader.addClass('zero-opacity');
     setTimeout(function() {
-      $('.loader-wrapper').addClass('zero-opacity');
-    }, 1000);
-    setTimeout(function() {
-      $('.loader-wrapper').addClass('hidden');
-    }, 2000);
+      loader.addClass('hidden');
+    }, 300);
   });
 
   // set the amount of clicks for the hamburger menu
@@ -115,26 +113,43 @@ $(document).ready(function() {
   });
   // ---------------------------------------
   // music player
+  const musicPlayer = document.getElementById('player');
+  const musicButton = $('.pp-btn');
+
+  function updateMusicButton(isPlaying) {
+    const label = isPlaying
+      ? 'Pause promotional music'
+      : 'Play promotional music';
+
+    musicButton.toggleClass('play', !isPlaying);
+    musicButton.toggleClass('pause', isPlaying);
+    musicButton.attr({
+      'aria-label': label,
+      'aria-pressed': String(isPlaying),
+      title: label,
+    });
+  }
+
+  $(musicPlayer).on('play', function() {
+    updateMusicButton(true);
+  });
+
+  $(musicPlayer).on('pause', function() {
+    updateMusicButton(false);
+  });
+
   // play the music if they click listen
   $('.slideshow .slide').on('click', '.btn', function(e) {
     e.preventDefault();
-    let music_button = $('.pp-btn');
-    music_button.removeClass('play');
-    music_button.addClass('pause');
-    player.play();
+    musicPlayer.play();
   });
 
   // play/pause button
-  $('#Navbar').on('click', '.pp-btn', function(e) {
-    e.preventDefault();
-    if ($(this).hasClass('pause')) {
-      $(this).removeClass('pause');
-      $(this).addClass('play');
-      player.pause();
+  $('#Navbar').on('click', '.pp-btn', function() {
+    if (musicPlayer.paused) {
+      musicPlayer.play();
     } else {
-      $(this).removeClass('play');
-      $(this).addClass('pause');
-      player.play();
+      musicPlayer.pause();
     }
   });
 
