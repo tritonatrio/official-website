@@ -1,14 +1,4 @@
 $(document).ready(function() {
-  // -----------------------------------------------
-  // site loader
-  $(window).on('load', () => {
-    const loader = $('.loader-wrapper');
-    loader.addClass('zero-opacity');
-    setTimeout(function() {
-      loader.addClass('hidden');
-    }, 300);
-  });
-
   // set the amount of clicks for the hamburger menu
   let clicks = 0;
   // ------------------------------------------------

@@ -12,6 +12,7 @@
   opacity: 1;
   background: black;
   transition: opacity 0.3s ease;
+  animation: loader-failsafe 0s linear 3.3s forwards;
 }
 
 .hidden {
@@ -70,6 +71,13 @@
   color: white;
   font: 200 1rem/1.2 'Oswald', sans-serif;
   letter-spacing: 0.55em;
+}
+
+@keyframes loader-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 @keyframes quaver-bounce {
