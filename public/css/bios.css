@@ -40,19 +40,44 @@
 }
 
 @media screen and (max-width: 768px) {
-    .bios-container{
-        margin-bottom:10%;
+    .bios-container {
+        margin-bottom: 10%;
     }
-    .bios-image {
-        margin-top: 2rem;
+
+    #bios .row.margin-top {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #bios .row.margin-top > .col-md-6:first-child {
+        display: contents;
     }
 
     #bios .bio-heading {
+        order: 1;
         font-size: 24px;
     }
 
-    #bios h2{
-        margin-top:10px;
+    #bios .row.margin-top > .col-md-6:first-child > hr {
+        order: 2;
+        width: 100%;
+    }
+
+    #bios .bios-image-container {
+        order: 3;
+    }
+
+    #bios .bio-text {
+        order: 4;
+    }
+
+    .bios-image {
+        height: auto;
+        margin: 1rem 0 1.5rem;
+    }
+
+    #bios h2 {
+        margin-top: 10px;
     }
 }
 
