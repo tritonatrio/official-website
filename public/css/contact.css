@@ -1,6 +1,6 @@
 .contact-container {
   /* works on safari aswell */
-  background-image: url(../images/sheet_music_edit.jpg);
+  background-image: url(../images/sheet-music.jpg);
   background-attachment: fixed;
   background-size: cover;
   -o-background-size: cover;
